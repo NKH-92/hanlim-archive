@@ -104,6 +104,9 @@ test("등록 권한과 CSRF가 검토 및 저장에도 적용된다", async (con
   const access = await addAccount(database, env, "register@example.com", 1);
   const viewer = await addAccount(database, env, "viewer@example.com", 0);
   const demo = await addAccount(database, env, "demo@example.com", 0, "demo_readonly");
+  const demoPreview = await worker.fetch(new Request(ORIGIN + "/documents/new", { headers: { Cookie: demo.cookie } }), env);
+  assert.equal(demoPreview.status, 200);
+  assert.doesNotMatch(await demoPreview.text(), /href="\/documents\/new\/bulk"/);
   const rows = [row("BULK-AUTH")];
   for (const account of [viewer, demo]) {
     const page = await worker.fetch(new Request(ORIGIN + PATH, { headers: { Cookie: account.cookie } }), env);
