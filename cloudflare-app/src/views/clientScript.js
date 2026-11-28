@@ -4,6 +4,7 @@ import { escapeHtml } from "../ui/html/escape.js";
 import { formFeedbackScript } from "./clientScript/formFeedback.js";
 import { bootstrapScript } from "./clientScript/bootstrap.js";
 import { bulkCommandScript } from "./clientScript/bulkCommands.js";
+import { bulkRegistrationScript } from "./clientScript/bulkRegistration.js";
 import { documentDetailScript } from "./clientScript/documentDetail.js";
 import { instantSearchScript } from "./clientScript/instantSearch.js";
 import { landingShowreelScript } from "./clientScript/landingShowreel.js";
@@ -25,6 +26,7 @@ export function clientScript() {
     bootstrapScript(escapeHtml.toString()),
     suggestionScript(),
     bulkCommandScript(),
+    bulkRegistrationScript(),
     documentDetailScript(),
     navigationFeedbackScript(),
     masterManagementScript(),

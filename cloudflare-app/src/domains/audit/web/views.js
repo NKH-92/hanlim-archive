@@ -4,6 +4,7 @@ import { page, paginationNav } from "../../../views/layout.js";
 // 감사 이력에 저장되는 대상·동작 값(영문 키)을 화면과 조회 조건에서는 한국어로만 보여 준다.
 const ENTITY_LABELS = Object.freeze({
   document: "문서",
+  document_registration: "여러 건 문서 등록",
   document_snapshot: "엑셀 대장 동기화",
   disposal_batch: "폐기 캠페인",
   document_set: "문서 세트",

@@ -4,12 +4,13 @@
 import { readBoolean } from "../shared/coercion.js";
 import { escapeHtml } from "../ui/html/escape.js";
 
-export function locationPickerScript() {
+export function locationPickerScript({ scoped = false } = {}) {
+  const root = scoped ? "document.querySelector('[data-document-location-picker]')" : "document";
   return `
     <script>
-      (function () {
-        var slotSelect = document.querySelector('select[name="rackSlotId"]');
-        var faceSelect = document.querySelector('select[data-rack-face]');
+      (function (root) {
+        var slotSelect = root.querySelector('select[name="rackSlotId"]');
+        var faceSelect = root.querySelector('select[data-rack-face]');
         if (!slotSelect || !faceSelect) return;
 
         var slotOptions = Array.prototype.slice.call(slotSelect.options).filter(function (option) { return option.value; });
@@ -70,7 +71,9 @@ export function locationPickerScript() {
         var shelfSelect = document.createElement('select');
         zoneSelect.id = 'field-locationZone';
         faceProxy.id = 'field-locationFace';
-        [zoneSelect, rackSelect, faceProxy, columnSelect, shelfSelect].forEach(function (select) { select.required = true; });
+        [zoneSelect, rackSelect, faceProxy, columnSelect, shelfSelect].forEach(function (select) {
+          select.required = root === document;
+        });
         row.appendChild(wrap('구역', zoneSelect));
         row.appendChild(wrap('랙', rackSelect));
         row.appendChild(wrap('면', faceProxy));
@@ -120,16 +123,15 @@ export function locationPickerScript() {
 
         var zones = Array.from(new Set(racks.map(function (rack) { return rack.zone; }))).sort(function (a, b) { return Number(a) - Number(b); });
         fillSelect(zoneSelect, '구역 선택', zones, function (zone) { return zone + '구역'; }, '');
-        var initial = slotSelect.options[slotSelect.selectedIndex];
-        if (initial && initial.value) {
-          zoneSelect.value = initial.getAttribute('data-zone');
-          var initialRack = initial.getAttribute('data-zone') + ':' + initial.getAttribute('data-rack-number');
-          refreshRacks(initialRack);
-          refreshCells(initial.getAttribute('data-column'), initial.getAttribute('data-shelf'));
-        } else {
-          refreshRacks('');
-          refreshCells('', '');
-        }
+        var resetPicker = function () {
+          var initial = slotSelect.options[slotSelect.selectedIndex];
+          var hasSlot = initial && initial.value;
+          zoneSelect.value = hasSlot ? initial.getAttribute('data-zone') : '';
+          refreshRacks(hasSlot ? zoneSelect.value + ':' + initial.getAttribute('data-rack-number') : '');
+          refreshCells(hasSlot ? initial.getAttribute('data-column') : '', hasSlot ? initial.getAttribute('data-shelf') : '');
+        };
+        resetPicker();
+        slotSelect.addEventListener('hanlim:location-reset', resetPicker);
 
         zoneSelect.addEventListener('change', function () { refreshRacks(''); refreshCells('', ''); apply(); });
         rackSelect.addEventListener('change', function () { refreshCells('', ''); apply(); });
@@ -148,7 +150,7 @@ export function locationPickerScript() {
         document.querySelectorAll('[data-error-summary] a[href="#field-rackSlotId"]').forEach(function (link) { link.setAttribute('href', '#field-locationZone'); });
         document.querySelectorAll('[data-error-summary] a[href="#field-rackFace"]').forEach(function (link) { link.setAttribute('href', '#field-locationFace'); });
         syncFace();
-      })();
+      })(${root});
     </script>
   `;
 }
