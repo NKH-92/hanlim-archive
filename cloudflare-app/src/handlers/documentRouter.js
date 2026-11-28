@@ -1,5 +1,6 @@
 // 문서 조회·등록·폐기·이동 라우트. routeRegistry가 해석한 route id와 params만 사용한다.
 import { documentReturnTo } from "../shared/documents/navigation.js";
+import { handleBulkDocumentRegistration, renderBulkDocumentRegistration } from "./documents/bulkRegistration.js";
 import { handleDocumentExport } from "./documents/browse.js";
 import {
   handleCreateDocument,
@@ -65,6 +66,14 @@ export async function routeDocumentRequest(request, env, session, url, resolved,
   }
   if (routeId === "documents.create") {
     return requireManageDocuments(session) ?? handleCreateDocument(request, env, session, effects);
+  }
+  if (routeId === "documents.bulk-new") {
+    return requireManageDocuments(session) ?? renderBulkDocumentRegistration(env, session);
+  }
+  if (routeId === "documents.bulk-validate" || routeId === "documents.bulk-create") {
+    return requireManageDocuments(session) ?? handleBulkDocumentRegistration(
+      request, env, session, effects, routeId === "documents.bulk-create"
+    );
   }
 
   const documentId = Number(params.id);

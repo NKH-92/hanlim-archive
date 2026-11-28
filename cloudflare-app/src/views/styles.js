@@ -6,6 +6,7 @@ import { adminStyles } from "./styles/admin.js";
 import { appStyles } from "./styles/app.js";
 import { appBaseStyles } from "./styles/appBase.js";
 import { baseStyles } from "./styles/base.js";
+import { bulkRegistrationStyles } from "./styles/bulkRegistration.js";
 import { floorPlanStyles } from "./styles/floorPlan.js";
 import { landingStyles } from "./styles/landing.js";
 import { experienceStyles } from "./styles/experience.js";
@@ -29,6 +30,7 @@ const styleFragments = Object.freeze([
   responsivePrintStyles,
   workspaceStyles,
   appStyles,
+  bulkRegistrationStyles,
   landingStyles
 ]);
 

@@ -63,6 +63,9 @@
 | `documents.snapshot.export.finalize` | `POST` | `/document-snapshot-exports/:manifestId/finalize` | required | `can_manage_documents` | `blocked` |
 | `documents.import.form` | `GET` | `/documents/import` | required | `can_manage_documents` | `screen` |
 | `documents.new` | `GET` | `/documents/new` | required | `can_manage_documents` | `screen` |
+| `documents.bulk-new` | `GET` | `/documents/new/bulk` | required | `can_manage_documents` | `blocked` |
+| `documents.bulk-validate` | `POST` | `/documents/new/bulk/validate` | required | `can_manage_documents` | `blocked` |
+| `documents.bulk-create` | `POST` | `/documents/new/bulk` | required | `can_manage_documents` | `blocked` |
 | `documents.details` | `GET` | `/documents/:id` | required | authenticated | `screen` |
 | `documents.edit.form` | `GET` | `/documents/:id/edit` | required | `can_manage_documents` | `screen` |
 | `documents.edit` | `POST` | `/documents/:id/edit` | required | `can_manage_documents` | `blocked` |
@@ -136,7 +139,7 @@
 | permission/policy | route ids |
 |---|---|
 | `can_manage_disposals` | `documents.disposal`, `documents.bulk-dispose`, `documents.disposal.process`, `documents.dispose-filtered`, `documents.dispose`, `disposal.list`, `disposal.new`, `disposal.create`, `disposal.details`, `disposal.edit.form`, `disposal.edit`, `disposal.freeze`, `disposal.start`, `disposal.process`, `disposal.cancel`, `disposal.export`, `disposal.item.exclude`, `disposal.item.include` |
-| `can_manage_documents` | `admin.data-quality`, `documents.duplicate`, `documents.create`, `documents.export`, `documents.snapshot.export`, `documents.snapshot.export.create`, `documents.snapshot.export.rows`, `documents.snapshot.export.finalize`, `documents.import.form`, `documents.new`, `documents.edit.form`, `documents.edit`, `documents.revise.form`, `documents.revise`, `imports.list`, `imports.create`, `imports.details`, `imports.failures`, `imports.process`, `imports.cancel`, `snapshots.list`, `snapshots.create`, `snapshots.details`, `snapshots.rows`, `snapshots.membership`, `snapshots.prepare`, `snapshots.cancel` |
+| `can_manage_documents` | `admin.data-quality`, `documents.duplicate`, `documents.create`, `documents.export`, `documents.snapshot.export`, `documents.snapshot.export.create`, `documents.snapshot.export.rows`, `documents.snapshot.export.finalize`, `documents.import.form`, `documents.new`, `documents.bulk-new`, `documents.bulk-validate`, `documents.bulk-create`, `documents.edit.form`, `documents.edit`, `documents.revise.form`, `documents.revise`, `imports.list`, `imports.create`, `imports.details`, `imports.failures`, `imports.process`, `imports.cancel`, `snapshots.list`, `snapshots.create`, `snapshots.details`, `snapshots.rows`, `snapshots.membership`, `snapshots.prepare`, `snapshots.cancel` |
 | `can_manage_documents+can_apply_document_snapshots` + policy:allOf:can_manage_documents+can_apply_document_snapshots | `snapshots.apply` |
 | `can_manage_masters` | `racks.list`, `racks.create`, `racks.new`, `racks.configure.form`, `racks.configure`, `racks.details`, `racks.edit.form`, `racks.edit`, `categories.list`, `categories.save`, `categories.edit`, `categories.delete`, `tags.list`, `tags.save`, `tags.edit`, `tags.delete` |
 | `can_manage_sets` | `sets.create.form`, `sets.create`, `sets.edit.form`, `sets.clone.form`, `sets.clone`, `sets.edit`, `sets.delete`, `sets.add`, `sets.remove`, `sets.lock`, `sets.unlock` |

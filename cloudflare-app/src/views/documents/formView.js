@@ -1,9 +1,11 @@
 // 문서 등록·수정 폼. 위치 선택기와 스크립트 삽입 순서를 그대로 유지한다.
 
 import { documentLink } from "../../shared/documents/navigation.js";
+import { isDemoReadOnly } from "../../permissions.js";
 import { escapeHtml } from "../../ui/html/escape.js";
 import { locationPicker, locationPickerScript } from "../documentLocationPicker.js";
 import { formValue, option, page, pageHead } from "../layout.js";
+import { documentRegistrationTabs } from "./bulkRegistrationView.js";
 
 export function documentFormPage({
   session,
@@ -26,6 +28,7 @@ export function documentFormPage({
   const noteLabel = title === "새 개정 등록" ? "필요한 변경사항" : "비고";
   return page(title, `
     ${pageHead({ title, parent: cancelUrl === "/app" ? null : { href: cancelUrl, label: "문서 상세" } })}
+    ${mode === "create" && !isDemoReadOnly(session) ? documentRegistrationTabs("single") : ""}
     <section class="document-form-layout" data-document-form-layout>
       <form method="post" action="${escapeHtml(action)}" class="panel document-form" data-document-form data-current-revision="${escapeHtml(formValue(values, "revisionNumber", "revision_number"))}">
         ${formErrorSummary(normalizedValidation, title)}

@@ -184,7 +184,7 @@ function insertDocumentTagStatementsByTempCode(env, temporaryStorageCode, tagIds
   );
 }
 
-function createDocumentAuditStatement(env, temporaryStorageCode, actor, actorRole) {
+export function createDocumentAuditStatement(env, actor, actorRole, where, binds) {
   const actorInfo = normalizeActor(actor, actorRole);
   return env.DB.prepare(`
     ${AUDIT_LOG_INSERT_WITH_ACTOR}
@@ -230,13 +230,13 @@ function createDocumentAuditStatement(env, temporaryStorageCode, actor, actorRol
         )
       )
     ${DOCUMENT_BASE_JOINS}
-    WHERE d.storage_code = ?
+    WHERE ${where}
   `).bind(
     actorInfo.displayName,
     actorInfo.role,
     actorInfo.userId,
     actorInfo.username,
-    temporaryStorageCode
+    ...binds
   );
 }
 
@@ -281,7 +281,7 @@ export async function createDocument(env, values, actor, actorRole = "User") {
       values.revisionNumber
     ),
     ...insertDocumentTagStatementsByTempCode(env, temporaryStorageCode, values.tagIds),
-    createDocumentAuditStatement(env, temporaryStorageCode, actor, actorRole),
+    createDocumentAuditStatement(env, actor, actorRole, "d.storage_code = ?", [temporaryStorageCode]),
     env.DB.prepare(`
       UPDATE documents
       SET storage_code = 'ARC-' || printf('%06d', id),
